@@ -1,0 +1,3133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="MindEase — a compassionate AI-powered mental wellness companion for Indian exam students preparing for NEET, JEE, CUET, CAT, GATE and UPSC."
+    />
+    <meta name="theme-color" content="#1D9E75" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net data:; connect-src 'self' https://api.anthropic.com; img-src 'self' data:; object-src 'none'; base-uri 'self';"
+    />
+    <title>MindEase — Mental Wellness Tracker</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.11.0/dist/tabler-icons.min.css"
+    />
+    <style>
+      /* ===================================================
+       MindEase — Design System & Stylesheet
+       Single-file production build
+       ================================================= */
+
+      /* ---------- CSS Custom Properties ---------- */
+      :root {
+        /* Brand palette */
+        --teal-50: #e1f5ee;
+        --teal-100: #b3e5d3;
+        --teal-200: #5dcaa5;
+        --teal-400: #1d9e75;
+        --teal-600: #0f6e56;
+        --teal-800: #085041;
+
+        --purple-50: #eeedfe;
+        --purple-100: #c8c4f6;
+        --purple-200: #afa9ec;
+        --purple-400: #7f77dd;
+        --purple-600: #534ab7;
+        --purple-800: #3c3489;
+
+        --coral-50: #faece7;
+        --coral-200: #f0997b;
+        --coral-400: #d85a30;
+        --coral-800: #712b13;
+
+        --amber-50: #faeeda;
+        --amber-400: #ba7517;
+        --amber-800: #633806;
+
+        --red-50: #fcebeb;
+        --red-400: #e24b4a;
+        --red-800: #501313;
+
+        --blue-50: #e6f1fb;
+        --blue-400: #378add;
+        --blue-800: #0c447c;
+
+        --green-50: #eaf3de;
+        --green-400: #639922;
+        --green-800: #27500a;
+
+        /* Semantic tokens — light mode */
+        --bg-app: #f5f4f0;
+        --bg-surface: #ffffff;
+        --bg-elevated: #fafaf8;
+        --bg-subtle: #f0efe9;
+        --bg-muted: #e8e7e1;
+
+        --text-primary: #1a1a18;
+        --text-secondary: #5f5e5a;
+        --text-tertiary: #9a9892;
+        --text-inverse: #ffffff;
+
+        --border-faint: rgba(0, 0, 0, 0.06);
+        --border-light: rgba(0, 0, 0, 0.09);
+        --border-mid: rgba(0, 0, 0, 0.14);
+        --border-strong: rgba(0, 0, 0, 0.22);
+
+        /* Radius scale */
+        --r-xs: 4px;
+        --r-sm: 6px;
+        --r-md: 10px;
+        --r-lg: 14px;
+        --r-xl: 20px;
+        --r-pill: 999px;
+
+        /* Shadow scale */
+        --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+        --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.08);
+        --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+
+        /* Transitions */
+        --transition-fast: 0.12s ease;
+        --transition-normal: 0.2s ease;
+        --transition-slow: 0.4s ease;
+
+        /* Focus ring */
+        --focus-ring: 0 0 0 3px rgba(29, 158, 117, 0.28);
+      }
+
+      /* ---------- Dark mode ---------- */
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-app: #141412;
+          --bg-surface: #1c1c1a;
+          --bg-elevated: #222220;
+          --bg-subtle: #2a2a27;
+          --bg-muted: #333330;
+
+          --text-primary: #f0efe9;
+          --text-secondary: #a8a7a1;
+          --text-tertiary: #6e6d68;
+
+          --border-faint: rgba(255, 255, 255, 0.05);
+          --border-light: rgba(255, 255, 255, 0.08);
+          --border-mid: rgba(255, 255, 255, 0.13);
+          --border-strong: rgba(255, 255, 255, 0.2);
+
+          --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+          --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.4);
+          --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+
+          --focus-ring: 0 0 0 3px rgba(93, 202, 165, 0.3);
+        }
+      }
+
+      /* ---------- Reduced motion ---------- */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      /* ---------- Reset ---------- */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        height: 100%;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        height: 100%;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        color: var(--text-primary);
+        background: var(--bg-app);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* Focus management */
+      :focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      /* ---------- App Shell ---------- */
+      .app-shell {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ---------- Skip link (accessibility) ---------- */
+      .skip-link {
+        position: absolute;
+        top: -100%;
+        left: 16px;
+        background: var(--teal-400);
+        color: #fff;
+        padding: 8px 16px;
+        border-radius: var(--r-md);
+        font-size: 14px;
+        font-weight: 600;
+        z-index: 9999;
+        text-decoration: none;
+        transition: top var(--transition-fast);
+      }
+      .skip-link:focus {
+        top: 8px;
+      }
+
+      /* ---------- Header ---------- */
+      .app-header {
+        background: var(--bg-surface);
+        border-bottom: 1px solid var(--border-light);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        backdrop-filter: blur(8px);
+      }
+
+      .header-inner {
+        max-width: 700px;
+        margin: 0 auto;
+        padding: 11px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--teal-600);
+        letter-spacing: -0.2px;
+      }
+      .logo i {
+        font-size: 21px;
+        color: var(--teal-400);
+      }
+
+      .streak-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 5px 11px;
+        border-radius: var(--r-pill);
+        background: var(--teal-50);
+        color: var(--teal-800);
+        border: 1px solid var(--teal-100);
+        user-select: none;
+      }
+      .streak-badge i {
+        font-size: 14px;
+        color: var(--teal-400);
+      }
+
+      /* ---------- API Key Banner ---------- */
+      #api-key-banner {
+        background: var(--amber-50);
+        border-bottom: 1px solid rgba(186, 117, 23, 0.2);
+        padding: 10px 16px;
+      }
+      #api-key-banner .banner-inner {
+        max-width: 700px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      #api-key-banner p {
+        font-size: 13px;
+        color: var(--amber-800);
+        flex: 1;
+        min-width: 200px;
+      }
+      .api-key-form {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+      .api-key-input {
+        border: 1px solid rgba(186, 117, 23, 0.35);
+        border-radius: var(--r-sm);
+        padding: 6px 10px;
+        font-size: 13px;
+        font-family: "SF Mono", "Fira Code", monospace;
+        background: var(--bg-surface);
+        color: var(--text-primary);
+        width: 230px;
+        transition: border-color var(--transition-fast);
+      }
+      .api-key-input:focus {
+        outline: none;
+        border-color: var(--amber-400);
+        box-shadow: 0 0 0 3px rgba(186, 117, 23, 0.15);
+      }
+      .api-key-save {
+        padding: 6px 14px;
+        background: var(--amber-400);
+        border: none;
+        border-radius: var(--r-sm);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        font-family: inherit;
+        transition: opacity var(--transition-fast);
+      }
+      .api-key-save:hover {
+        opacity: 0.85;
+      }
+      #api-key-banner.hidden {
+        display: none;
+      }
+
+      /* ---------- Main ---------- */
+      .app-main {
+        flex: 1;
+        max-width: 700px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 14px 16px 100px;
+      }
+
+      /* ---------- Tab Bar ---------- */
+      .tab-bar {
+        display: flex;
+        gap: 3px;
+        background: var(--bg-subtle);
+        border-radius: var(--r-lg);
+        padding: 4px;
+        margin-bottom: 18px;
+        border: 1px solid var(--border-faint);
+      }
+
+      .tab {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 8px 4px;
+        border: none;
+        background: transparent;
+        font-size: 13px;
+        color: var(--text-secondary);
+        border-radius: var(--r-md);
+        font-family: inherit;
+        font-weight: 500;
+        transition:
+          background var(--transition-fast),
+          color var(--transition-fast);
+        white-space: nowrap;
+      }
+      .tab i {
+        font-size: 16px;
+      }
+
+      .tab:hover:not(.active) {
+        background: var(--bg-muted);
+        color: var(--text-primary);
+      }
+
+      .tab.active {
+        background: var(--bg-surface);
+        color: var(--teal-600);
+        font-weight: 600;
+        border: 1px solid var(--border-light);
+        box-shadow: var(--shadow-xs);
+      }
+
+      /* ---------- Panels ---------- */
+      .panel {
+        display: none;
+      }
+      .panel.active {
+        display: block;
+      }
+
+      /* ---------- Cards ---------- */
+      .card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-light);
+        border-radius: var(--r-lg);
+        padding: 18px 20px;
+        margin-bottom: 12px;
+        box-shadow: var(--shadow-xs);
+      }
+
+      .card-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-primary);
+        margin-bottom: 14px;
+        letter-spacing: -0.1px;
+      }
+      .card-title i {
+        font-size: 17px;
+        color: var(--text-tertiary);
+      }
+
+      .section-label {
+        font-size: 12px;
+        color: var(--text-tertiary);
+        margin-bottom: 10px;
+        line-height: 1.5;
+      }
+
+      .divider {
+        height: 1px;
+        background: var(--border-faint);
+        margin: 14px 0;
+      }
+
+      /* ---------- Mood Grid ---------- */
+      .mood-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 7px;
+      }
+
+      .mood-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 10px 4px 9px;
+        border: 1px solid var(--border-light);
+        border-radius: var(--r-md);
+        background: var(--bg-subtle);
+        transition:
+          border-color var(--transition-fast),
+          background var(--transition-fast),
+          transform 0.1s;
+        font-family: inherit;
+      }
+      .mood-btn:hover {
+        border-color: var(--border-strong);
+        background: var(--bg-muted);
+        transform: translateY(-1px);
+      }
+      .mood-btn:active {
+        transform: scale(0.96);
+      }
+
+      .mood-btn.selected {
+        background: var(--teal-50);
+        border-color: var(--teal-400);
+        box-shadow: 0 0 0 1px var(--teal-400);
+      }
+      .mood-emoji {
+        font-size: 22px;
+        line-height: 1;
+      }
+      .mood-label {
+        font-size: 10px;
+        color: var(--text-secondary);
+        margin-top: 5px;
+        text-align: center;
+      }
+      .mood-btn.selected .mood-label {
+        color: var(--teal-800);
+        font-weight: 600;
+      }
+
+      /* ---------- Exam Tags ---------- */
+      .exam-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .exam-tag {
+        display: inline-flex;
+        align-items: center;
+        padding: 5px 13px;
+        border-radius: var(--r-pill);
+        font-size: 12px;
+        font-weight: 500;
+        border: 1px solid var(--border-mid);
+        background: var(--bg-subtle);
+        color: var(--text-secondary);
+        font-family: inherit;
+        transition: all var(--transition-fast);
+      }
+      .exam-tag:hover {
+        border-color: var(--border-strong);
+        color: var(--text-primary);
+      }
+      .exam-tag.selected {
+        background: var(--purple-50);
+        border-color: var(--purple-400);
+        color: var(--purple-800);
+        font-weight: 600;
+        box-shadow: 0 0 0 1px var(--purple-400);
+      }
+
+      /* ---------- Journal Textarea ---------- */
+      textarea {
+        width: 100%;
+        border: 1px solid var(--border-mid);
+        border-radius: var(--r-md);
+        padding: 10px 12px;
+        font-size: 14px;
+        font-family: inherit;
+        color: var(--text-primary);
+        background: var(--bg-elevated);
+        resize: vertical;
+        line-height: 1.7;
+        transition:
+          border-color var(--transition-fast),
+          box-shadow var(--transition-fast);
+        min-height: 110px;
+      }
+      textarea:focus {
+        outline: none;
+        border-color: var(--teal-400);
+        box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.12);
+        background: var(--bg-surface);
+      }
+      textarea::placeholder {
+        color: var(--text-tertiary);
+      }
+
+      /* ---------- Character count ---------- */
+      .char-count {
+        font-size: 11px;
+        color: var(--text-tertiary);
+        text-align: right;
+        margin-top: 4px;
+      }
+
+      /* ---------- Buttons ---------- */
+      .btn-primary {
+        width: 100%;
+        padding: 12px;
+        background: var(--teal-400);
+        border: none;
+        border-radius: var(--r-md);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 600;
+        font-family: inherit;
+        transition:
+          opacity var(--transition-fast),
+          transform 0.1s,
+          background var(--transition-fast);
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        letter-spacing: 0.1px;
+      }
+      .btn-primary:hover:not(:disabled) {
+        background: var(--teal-600);
+      }
+      .btn-primary:active:not(:disabled) {
+        transform: scale(0.98);
+      }
+      .btn-primary:disabled {
+        opacity: 0.38;
+        cursor: not-allowed;
+      }
+
+      .btn-secondary {
+        width: 100%;
+        padding: 9px;
+        background: transparent;
+        border: 1px solid var(--border-mid);
+        border-radius: var(--r-md);
+        color: var(--text-secondary);
+        font-size: 13px;
+        font-weight: 500;
+        font-family: inherit;
+        transition:
+          background var(--transition-fast),
+          color var(--transition-fast),
+          border-color var(--transition-fast);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+      .btn-secondary:hover {
+        background: var(--bg-subtle);
+        color: var(--text-primary);
+        border-color: var(--border-strong);
+      }
+
+      /* ---------- Streak Row ---------- */
+      .streak-row {
+        display: flex;
+        gap: 8px;
+      }
+
+      .streak-day {
+        width: 34px;
+        height: 34px;
+        border-radius: var(--r-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .streak-done {
+        background: var(--teal-400);
+        color: #fff;
+      }
+      .streak-today {
+        background: var(--purple-50);
+        color: var(--purple-800);
+        border: 1.5px solid var(--purple-400);
+      }
+      .streak-miss {
+        background: var(--bg-subtle);
+        color: var(--text-tertiary);
+        border: 1px solid var(--border-faint);
+      }
+
+      /* ---------- Badges ---------- */
+      .badge {
+        padding: 2px 9px;
+        border-radius: var(--r-pill);
+        font-size: 11px;
+        font-weight: 600;
+      }
+      .badge-green {
+        background: var(--teal-50);
+        color: var(--teal-800);
+      }
+      .badge-amber {
+        background: var(--amber-50);
+        color: var(--amber-800);
+      }
+      .badge-red {
+        background: var(--red-50);
+        color: var(--red-800);
+      }
+      .badge-purple {
+        background: var(--purple-50);
+        color: var(--purple-800);
+      }
+
+      /* ---------- Chat ---------- */
+      .chat-card {
+        padding-bottom: 14px;
+      }
+
+      .chat-messages {
+        max-height: 460px;
+        overflow-y: auto;
+        padding-right: 2px;
+        scroll-behavior: smooth;
+      }
+      /* Custom scrollbar */
+      .chat-messages::-webkit-scrollbar {
+        width: 4px;
+      }
+      .chat-messages::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .chat-messages::-webkit-scrollbar-thumb {
+        background: var(--border-mid);
+        border-radius: 4px;
+      }
+
+      .bubble-row {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin-bottom: 14px;
+        animation: fadeUp 0.2s ease;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .ai-avatar {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--teal-400);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 700;
+        color: #fff;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+
+      .ai-bubble {
+        background: var(--bg-subtle);
+        border-radius: var(--r-lg);
+        border-top-left-radius: var(--r-xs);
+        padding: 11px 14px;
+        font-size: 14px;
+        line-height: 1.75;
+        color: var(--text-primary);
+        max-width: calc(100% - 44px);
+        border: 1px solid var(--border-faint);
+      }
+
+      .user-row {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 14px;
+        animation: fadeUp 0.2s ease;
+      }
+
+      .user-bubble {
+        background: var(--teal-400);
+        color: #fff;
+        border-radius: var(--r-lg);
+        border-bottom-right-radius: var(--r-xs);
+        padding: 10px 14px;
+        font-size: 14px;
+        line-height: 1.65;
+        max-width: 82%;
+      }
+
+      .chat-input-row {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .chat-input {
+        flex: 1;
+        border: 1px solid var(--border-mid);
+        border-radius: var(--r-md);
+        padding: 10px 12px;
+        font-size: 14px;
+        font-family: inherit;
+        color: var(--text-primary);
+        background: var(--bg-elevated);
+        transition:
+          border-color var(--transition-fast),
+          box-shadow var(--transition-fast);
+      }
+      .chat-input:focus {
+        outline: none;
+        border-color: var(--teal-400);
+        box-shadow: 0 0 0 3px rgba(29, 158, 117, 0.1);
+        background: var(--bg-surface);
+      }
+
+      .chat-send {
+        padding: 10px 16px;
+        background: var(--teal-400);
+        border: none;
+        border-radius: var(--r-md);
+        color: #fff;
+        font-size: 17px;
+        transition:
+          opacity var(--transition-fast),
+          background var(--transition-fast);
+        display: flex;
+        align-items: center;
+      }
+      .chat-send:hover:not(:disabled) {
+        background: var(--teal-600);
+      }
+      .chat-send:disabled {
+        opacity: 0.38;
+        cursor: not-allowed;
+      }
+
+      /* Loading dots */
+      .loading-dots {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+        padding: 2px 0;
+      }
+      .loading-dots span {
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--text-tertiary);
+        animation: dotBounce 1.2s infinite ease-in-out;
+      }
+      .loading-dots span:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .loading-dots span:nth-child(3) {
+        animation-delay: 0.4s;
+      }
+
+      @keyframes dotBounce {
+        0%,
+        80%,
+        100% {
+          transform: translateY(0);
+          opacity: 0.5;
+        }
+        40% {
+          transform: translateY(-5px);
+          opacity: 1;
+        }
+      }
+
+      .disclaimer {
+        font-size: 12px;
+        color: var(--text-tertiary);
+        text-align: center;
+        padding: 4px 8px 0;
+        line-height: 1.6;
+      }
+
+      /* ---------- Insights ---------- */
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .stat-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-light);
+        border-radius: var(--r-md);
+        padding: 16px 10px 14px;
+        text-align: center;
+        box-shadow: var(--shadow-xs);
+      }
+
+      .stat-num {
+        font-size: 26px;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.5px;
+      }
+      .stat-num.teal {
+        color: var(--teal-400);
+      }
+      .stat-num.purple {
+        color: var(--purple-400);
+      }
+      .stat-num.coral {
+        color: var(--coral-400);
+      }
+
+      .stat-lbl {
+        font-size: 11px;
+        color: var(--text-secondary);
+        margin-top: 5px;
+        font-weight: 500;
+      }
+
+      /* Mood chart */
+      .chart-wrap {
+        display: flex;
+        align-items: flex-end;
+        gap: 6px;
+        height: 96px;
+        margin-bottom: 8px;
+      }
+
+      .chart-bar {
+        flex: 1;
+        border-radius: var(--r-xs) var(--r-xs) 0 0;
+        min-height: 4px;
+        transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        cursor: default;
+        position: relative;
+      }
+      .chart-bar::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        bottom: calc(100% + 6px);
+        left: 50%;
+        transform: translateX(-50%);
+        background: var(--text-primary);
+        color: var(--text-inverse);
+        font-size: 10px;
+        padding: 3px 7px;
+        border-radius: var(--r-sm);
+        white-space: nowrap;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--transition-fast);
+        z-index: 10;
+      }
+      .chart-bar:hover::after {
+        opacity: 1;
+      }
+
+      .chart-labels {
+        display: flex;
+        gap: 6px;
+      }
+      .chart-label {
+        flex: 1;
+        text-align: center;
+        font-size: 10px;
+        color: var(--text-tertiary);
+        font-weight: 500;
+      }
+
+      /* Stress triggers */
+      .trigger-item {
+        margin-bottom: 14px;
+      }
+      .trigger-item:last-child {
+        margin-bottom: 0;
+      }
+      .trigger-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px;
+      }
+      .trigger-name {
+        font-size: 13px;
+        color: var(--text-secondary);
+      }
+
+      .stress-meter {
+        height: 8px;
+        border-radius: var(--r-pill);
+        background: var(--bg-subtle);
+        overflow: hidden;
+      }
+      .stress-fill {
+        height: 100%;
+        border-radius: var(--r-pill);
+        transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* Insight pills */
+      .insight-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .insight-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 12px;
+        border-radius: var(--r-pill);
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .pill-stress {
+        background: var(--coral-50);
+        color: var(--coral-800);
+      }
+      .pill-focus {
+        background: var(--blue-50);
+        color: var(--blue-800);
+      }
+      .pill-mood {
+        background: var(--green-50);
+        color: var(--green-800);
+      }
+
+      .ai-insight-card p {
+        font-size: 14px;
+        line-height: 1.8;
+        color: var(--text-primary);
+      }
+
+      /* ---------- Toolkit / Breathing ---------- */
+      .breath-display {
+        text-align: center;
+        padding: 24px 0 18px;
+      }
+
+      .breath-circle {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        background: var(--teal-50);
+        border: 2.5px solid var(--teal-400);
+        margin: 0 auto 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--teal-800);
+        transition:
+          transform 1s ease,
+          background 0.6s,
+          border-color 0.5s,
+          color 0.4s;
+      }
+
+      .breath-label {
+        font-size: 14px;
+        color: var(--text-secondary);
+      }
+
+      /* Breath progress rings */
+      .breath-progress {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 14px;
+        margin-bottom: 4px;
+      }
+      .breath-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--bg-muted);
+        transition: background var(--transition-normal);
+      }
+      .breath-dot.done {
+        background: var(--teal-400);
+      }
+      .breath-dot.active {
+        background: var(--teal-200);
+      }
+
+      .affirmation-box {
+        background: var(--bg-subtle);
+        border-radius: var(--r-md);
+        border-left: 3px solid var(--teal-400);
+        padding: 14px 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        color: var(--text-primary);
+        font-style: italic;
+        margin-bottom: 12px;
+        list-style: none;
+      }
+
+      .wellness-list {
+        list-style: none;
+      }
+      .wellness-list li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border-faint);
+        font-size: 14px;
+        color: var(--text-primary);
+      }
+      .wellness-list li:last-child {
+        border-bottom: none;
+      }
+      .wellness-list input[type="checkbox"] {
+        width: 17px;
+        height: 17px;
+        cursor: pointer;
+        accent-color: var(--teal-400);
+        flex-shrink: 0;
+      }
+      .wellness-list label {
+        cursor: pointer;
+        flex: 1;
+      }
+      .wellness-list li:has(input:checked) label {
+        text-decoration: line-through;
+        color: var(--text-tertiary);
+      }
+
+      .helpline-card {
+        border-left: 3px solid var(--coral-400);
+      }
+      .helpline-list {
+        list-style: none;
+        font-size: 13px;
+      }
+      .helpline-list li {
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border-faint);
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .helpline-list li:last-child {
+        border-bottom: none;
+      }
+      .helpline-hours {
+        font-size: 12px;
+        color: var(--text-tertiary);
+      }
+      .helpline-number {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--coral-400);
+        text-decoration: none;
+      }
+      .helpline-number:hover {
+        text-decoration: underline;
+      }
+
+      /* ---------- Toast notification ---------- */
+      .toast-container {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        pointer-events: none;
+      }
+      .toast {
+        background: var(--text-primary);
+        color: var(--text-inverse);
+        padding: 10px 18px;
+        border-radius: var(--r-md);
+        font-size: 13px;
+        font-weight: 500;
+        box-shadow: var(--shadow-md);
+        animation:
+          toastIn 0.2s ease,
+          toastOut 0.3s ease 2.5s forwards;
+        white-space: nowrap;
+      }
+      @keyframes toastIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes toastOut {
+        from {
+          opacity: 1;
+        }
+        to {
+          opacity: 0;
+        }
+      }
+
+      /* ---------- Error state ---------- */
+      .error-inline {
+        font-size: 13px;
+        color: var(--red-400);
+        margin-top: 8px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .error-inline.hidden {
+        display: none;
+      }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 480px) {
+        .app-main {
+          padding: 10px 12px 90px;
+        }
+        .mood-grid {
+          gap: 5px;
+        }
+        .mood-emoji {
+          font-size: 19px;
+        }
+        .mood-label {
+          font-size: 9px;
+        }
+        .tab span {
+          display: none;
+        }
+        .tab {
+          gap: 0;
+          padding: 9px 4px;
+        }
+        .tab i {
+          font-size: 20px;
+        }
+        .stat-grid {
+          gap: 8px;
+        }
+        .stat-num {
+          font-size: 22px;
+        }
+        .chat-messages {
+          max-height: 360px;
+        }
+        .api-key-input {
+          width: 160px;
+        }
+      }
+
+      @media (max-width: 360px) {
+        .mood-grid {
+          grid-template-columns: repeat(5, 1fr);
+        }
+        .stat-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Skip navigation for keyboard users -->
+    <a href="#panel-journal" class="skip-link">Skip to main content</a>
+
+    <div class="app-shell" id="app-root">
+      <!-- ── API Key Banner ── -->
+      <div id="api-key-banner" role="banner" aria-label="API key setup">
+        <div class="banner-inner">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 8px;
+              flex: 1;
+              min-width: 250px;
+              flex-wrap: wrap;
+              margin-bottom: 6px;
+            "
+          >
+            <span
+              style="
+                font-size: 11px;
+                font-weight: 700;
+                padding: 3px 8px;
+                border-radius: var(--r-pill);
+                background: var(--teal-50);
+                color: var(--teal-800);
+                border: 1px solid var(--teal-100);
+                white-space: nowrap;
+              "
+              >✨ DEMO MODE ACTIVE</span
+            >
+            <p style="margin: 0; font-size: 13px; color: var(--amber-800)">
+              You can journal and chat with Calm without an API key! To connect
+              to live Anthropic Claude, enter your key:
+            </p>
+          </div>
+          <div class="api-key-form" role="form" aria-label="API key entry">
+            <label for="api-key-field" class="sr-only">Anthropic API key</label>
+            <input
+              type="password"
+              id="api-key-field"
+              class="api-key-input"
+              placeholder="sk-ant-api03-…"
+              autocomplete="off"
+              spellcheck="false"
+              aria-describedby="api-key-hint"
+            />
+            <button
+              class="api-key-save"
+              onclick="saveApiKey()"
+              aria-label="Save API key"
+            >
+              Connect
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Header ── -->
+      <header class="app-header">
+        <div class="header-inner">
+          <div class="logo" aria-label="MindEase home">
+            <i class="ti ti-leaf" aria-hidden="true"></i>
+            <span>MindEase</span>
+          </div>
+          <div class="header-meta">
+            <span
+              class="streak-badge"
+              id="streak-badge"
+              aria-live="polite"
+              aria-label="Current streak"
+            >
+              <i class="ti ti-flame" aria-hidden="true"></i>
+              <span id="streak-badge-text">5-day streak</span>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ── Main ── -->
+      <main class="app-main" id="main-content">
+        <!-- Tab Bar -->
+        <nav class="tab-bar" role="tablist" aria-label="App sections">
+          <button
+            class="tab active"
+            role="tab"
+            id="tab-journal"
+            aria-selected="true"
+            aria-controls="panel-journal"
+            data-tab="journal"
+            onclick="switchTab('journal')"
+          >
+            <i class="ti ti-pencil" aria-hidden="true"></i><span>Journal</span>
+          </button>
+          <button
+            class="tab"
+            role="tab"
+            id="tab-companion"
+            aria-selected="false"
+            aria-controls="panel-companion"
+            data-tab="companion"
+            onclick="switchTab('companion')"
+          >
+            <i class="ti ti-heart" aria-hidden="true"></i><span>Companion</span>
+          </button>
+          <button
+            class="tab"
+            role="tab"
+            id="tab-insights"
+            aria-selected="false"
+            aria-controls="panel-insights"
+            data-tab="insights"
+            onclick="switchTab('insights')"
+          >
+            <i class="ti ti-chart-bar" aria-hidden="true"></i
+            ><span>Insights</span>
+          </button>
+          <button
+            class="tab"
+            role="tab"
+            id="tab-toolkit"
+            aria-selected="false"
+            aria-controls="panel-toolkit"
+            data-tab="toolkit"
+            onclick="switchTab('toolkit')"
+          >
+            <i class="ti ti-bulb" aria-hidden="true"></i><span>Toolkit</span>
+          </button>
+        </nav>
+
+        <!-- ═══════════ JOURNAL PANEL ═══════════ -->
+        <section
+          class="panel active"
+          id="panel-journal"
+          role="tabpanel"
+          aria-labelledby="tab-journal"
+          tabindex="-1"
+        >
+          <!-- Mood selector -->
+          <div class="card" id="mood-card">
+            <div class="card-title">
+              <i class="ti ti-mood-smile" aria-hidden="true"></i> How are you
+              feeling right now?
+            </div>
+            <div
+              class="mood-grid"
+              id="mood-grid"
+              role="group"
+              aria-label="Select your current mood"
+            >
+              <button
+                class="mood-btn"
+                data-mood="overwhelmed"
+                onclick="selectMood(this)"
+                aria-pressed="false"
+              >
+                <span class="mood-emoji" aria-hidden="true">😰</span>
+                <span class="mood-label">Overwhelmed</span>
+              </button>
+              <button
+                class="mood-btn"
+                data-mood="anxious"
+                onclick="selectMood(this)"
+                aria-pressed="false"
+              >
+                <span class="mood-emoji" aria-hidden="true">😟</span>
+                <span class="mood-label">Anxious</span>
+              </button>
+              <button
+                class="mood-btn"
+                data-mood="okay"
+                onclick="selectMood(this)"
+                aria-pressed="false"
+              >
+                <span class="mood-emoji" aria-hidden="true">😐</span>
+                <span class="mood-label">Okay</span>
+              </button>
+              <button
+                class="mood-btn"
+                data-mood="focused"
+                onclick="selectMood(this)"
+                aria-pressed="false"
+              >
+                <span class="mood-emoji" aria-hidden="true">😤</span>
+                <span class="mood-label">Focused</span>
+              </button>
+              <button
+                class="mood-btn"
+                data-mood="motivated"
+                onclick="selectMood(this)"
+                aria-pressed="false"
+              >
+                <span class="mood-emoji" aria-hidden="true">🔥</span>
+                <span class="mood-label">Motivated</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Exam selector -->
+          <div class="card" id="exam-card">
+            <div class="card-title">
+              <i class="ti ti-school" aria-hidden="true"></i> Which Indian competitive exam are you preparing for?
+            </div>
+            <div
+              class="exam-tags"
+              id="exam-tags"
+              role="group"
+              aria-label="Select your exam"
+            >
+              <button
+                class="exam-tag"
+                onclick="selectExam(this)"
+                aria-pressed="false"
+              >
+                NEET
+              </button>
+              <button
+                class="exam-tag"
+                onclick="selectExam(this)"
+                aria-pressed="false"
+              >
+                JEE
+              </button>
+              <button
+                class="exam-tag"
+                onclick="selectExam(this)"
+                aria-pressed="false"
+              >
+                CUET
+              </button>
+              <button
+                class="exam-tag"
+                onclick="selectExam(this)"
+                aria-pressed="false"
+              >
+                CAT
+              </button>
+              <button
+                class="exam-tag"
+                onclick="selectExam(this)"
+                aria-pressed="false"
+              >
+                GATE
+              </button>
+              <button
+                class="exam-tag"
+                onclick="selectExam(this)"
+                aria-pressed="false"
+              >
+                UPSC
+              </button>
+              <button
+                class="exam-tag"
+                onclick="selectExam(this)"
+                aria-pressed="false"
+              >
+                Other
+              </button>
+            </div>
+          </div>
+
+          <!-- Journal entry -->
+          <div class="card" id="journal-card">
+            <div class="card-title">
+              <i class="ti ti-writing" aria-hidden="true"></i> Write freely —
+              what's on your mind?
+            </div>
+            <p class="section-label" id="journal-hint">
+              Share about your study session, mock test stress, syllabus worries, or anything at all
+            </p>
+            <textarea
+              id="journal-text"
+              rows="5"
+              maxlength="2000"
+              placeholder="Today's mock test didn't go well. I keep forgetting organic chemistry reactions even after revising them three times. I'm scared I won't be ready for JEE in time…"
+              oninput="onJournalInput(this)"
+              aria-describedby="journal-hint char-count"
+              aria-label="Journal entry"
+            ></textarea>
+            <div
+              class="char-count"
+              id="char-count"
+              aria-live="polite"
+              aria-atomic="true"
+            >
+              0 / 2000
+            </div>
+            <div
+              class="error-inline hidden"
+              id="journal-error"
+              role="alert"
+              aria-live="assertive"
+            >
+              <i class="ti ti-alert-circle" aria-hidden="true"></i>
+              <span id="journal-error-text"></span>
+            </div>
+            <button
+              class="btn-primary"
+              id="analyze-btn"
+              onclick="analyzeJournal()"
+              disabled
+              aria-disabled="true"
+            >
+              <i class="ti ti-sparkles" aria-hidden="true"></i> Analyze &amp;
+              get support
+            </button>
+          </div>
+
+          <!-- Streak -->
+          <div class="card" id="streak-card">
+            <div class="card-title">
+              <i class="ti ti-flame" aria-hidden="true"></i> Check-in streak
+              <span
+                class="badge badge-green"
+                style="margin-left: auto"
+                aria-label="5 day streak"
+                >5 days</span
+              >
+            </div>
+            <p class="section-label" style="margin-bottom: 12px">
+              Consistency builds resilience — you're doing great
+            </p>
+            <div
+              class="streak-row"
+              id="streak-row"
+              role="list"
+              aria-label="Weekly check-in history"
+            ></div>
+          </div>
+        </section>
+
+        <!-- ═══════════ COMPANION PANEL ═══════════ -->
+        <section
+          class="panel"
+          id="panel-companion"
+          role="tabpanel"
+          aria-labelledby="tab-companion"
+          tabindex="-1"
+        >
+          <div class="card chat-card">
+            <div
+              class="chat-messages"
+              id="chat-messages"
+              aria-live="polite"
+              aria-relevant="additions"
+              aria-label="Conversation with Calm"
+            >
+              <div class="bubble-row">
+                <div class="ai-avatar" aria-hidden="true">C</div>
+                <div class="ai-bubble">
+                  Hi! I'm <strong>Calm</strong> — your wellness companion for
+                  this exam journey. I'm here to listen, support, and help you
+                  find balance between study and wellbeing. How are you feeling
+                  today?
+                </div>
+              </div>
+            </div>
+            <div class="divider" role="separator"></div>
+            <div class="chat-input-row" role="form" aria-label="Send a message">
+              <input
+                class="chat-input"
+                id="chat-input"
+                type="text"
+                placeholder="Tell me how you're feeling…"
+                onkeydown="
+                  if (event.key === 'Enter' && !event.shiftKey) sendChat();
+                "
+                aria-label="Message to Calm"
+                autocomplete="off"
+                maxlength="1000"
+              />
+              <button
+                class="chat-send"
+                id="chat-send-btn"
+                onclick="sendChat()"
+                aria-label="Send message"
+              >
+                <i class="ti ti-send" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <p class="disclaimer" role="note">
+            This is an AI companion for general wellbeing support. If you are in
+            distress, please call <strong>iCall&nbsp;9152987821</strong> or
+            <strong>Vandrevala Foundation&nbsp;1860-2662-345</strong>.
+          </p>
+        </section>
+
+        <!-- ═══════════ INSIGHTS PANEL ═══════════ -->
+        <section
+          class="panel"
+          id="panel-insights"
+          role="tabpanel"
+          aria-labelledby="tab-insights"
+          tabindex="-1"
+        >
+          <div class="stat-grid" role="region" aria-label="Wellness statistics">
+            <div class="stat-card">
+              <div class="stat-num teal" aria-label="5-day streak">5</div>
+              <div class="stat-lbl">Day streak</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num purple" aria-label="12 journal entries">
+                12
+              </div>
+              <div class="stat-lbl">Journal entries</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-num coral" aria-label="3 stress peaks">3</div>
+              <div class="stat-lbl">Stress peaks</div>
+            </div>
+          </div>
+
+          <div class="card" role="region" aria-label="Mood chart">
+            <div class="card-title">
+              <i class="ti ti-chart-line" aria-hidden="true"></i> Mood over the
+              past week
+            </div>
+            <div
+              class="chart-wrap"
+              id="mood-chart"
+              aria-label="Mood chart for the past 7 days"
+            ></div>
+            <div
+              class="chart-labels"
+              id="chart-labels"
+              aria-hidden="true"
+            ></div>
+          </div>
+
+          <div class="card" role="region" aria-label="Stress triggers">
+            <div class="card-title">
+              <i class="ti ti-brain" aria-hidden="true"></i> AI-detected stress
+              triggers
+            </div>
+            <div id="stress-triggers"></div>
+          </div>
+
+          <div class="card" role="region" aria-label="Recurring themes">
+            <div class="card-title">
+              <i class="ti ti-tag" aria-hidden="true"></i> Recurring themes in
+              your journals
+            </div>
+            <div class="insight-pills" id="insight-pills"></div>
+          </div>
+
+          <div
+            class="card ai-insight-card"
+            role="region"
+            aria-label="AI pattern insight"
+          >
+            <div class="card-title">
+              <i class="ti ti-sparkles" aria-hidden="true"></i> AI pattern
+              insight
+            </div>
+            <p id="pattern-insight">
+              Your journal entries suggest stress peaks
+              <strong>two days before mock tests</strong>
+              and on days with less than 6 hours of sleep. Your mood
+              significantly improves after outdoor breaks. Consider scheduling a
+              short walk before your evening study sessions.
+            </p>
+          </div>
+        </section>
+
+        <!-- ═══════════ TOOLKIT PANEL ═══════════ -->
+        <section
+          class="panel"
+          id="panel-toolkit"
+          role="tabpanel"
+          aria-labelledby="tab-toolkit"
+          tabindex="-1"
+        >
+          <!-- Breathing -->
+          <div class="card">
+            <div class="card-title">
+              <i class="ti ti-lungs" aria-hidden="true"></i> 4-7-8 breathing —
+              calm in 1 minute
+            </div>
+            <p class="section-label" style="margin-bottom: 1rem">
+              Activates your parasympathetic nervous system to reduce exam
+              anxiety
+            </p>
+            <div class="breath-display">
+              <div
+                class="breath-circle"
+                id="breath-circle"
+                aria-live="assertive"
+                aria-atomic="true"
+              >
+                Start
+              </div>
+              <p class="breath-label" id="breath-label">
+                Press start to begin guided breathing
+              </p>
+              <div
+                class="breath-progress"
+                id="breath-progress"
+                aria-label="Cycle progress"
+                aria-live="polite"
+              ></div>
+            </div>
+            <button
+              class="btn-primary"
+              id="breath-btn"
+              onclick="startBreathing()"
+              aria-label="Start breathing exercise"
+            >
+              Start breathing exercise
+            </button>
+          </div>
+
+          <!-- Affirmations -->
+          <div class="card">
+            <div class="card-title">
+              <i class="ti ti-stars" aria-hidden="true"></i> Personalized
+              affirmations
+            </div>
+            <blockquote
+              class="affirmation-box"
+              id="affirmation-box"
+              aria-live="polite"
+              aria-atomic="true"
+            ></blockquote>
+            <button
+              class="btn-secondary"
+              onclick="nextAffirmation()"
+              aria-label="Show next affirmation"
+            >
+              <i class="ti ti-refresh" aria-hidden="true"></i> New affirmation
+            </button>
+          </div>
+
+          <!-- Wellness checklist -->
+          <div class="card">
+            <div class="card-title">
+              <i class="ti ti-checklist" aria-hidden="true"></i> Today's
+              micro-wellness plan
+            </div>
+            <ul
+              class="wellness-list"
+              id="wellness-list"
+              aria-label="Today's wellness tasks"
+            ></ul>
+          </div>
+
+          <!-- Helplines -->
+          <div
+            class="card helpline-card"
+            role="region"
+            aria-label="Mental health helplines"
+          >
+            <div class="card-title">
+              <i class="ti ti-phone" aria-hidden="true"></i> Need to talk to
+              someone?
+            </div>
+            <p class="section-label" style="margin-bottom: 10px">
+              If you're feeling overwhelmed, a trained counsellor can help.
+            </p>
+            <ul class="helpline-list">
+              <li>
+                <strong>iCall</strong>
+                <a
+                  href="tel:9152987821"
+                  class="helpline-number"
+                  aria-label="Call iCall at 9152987821"
+                  >9152987821</a
+                >
+                <span class="helpline-hours">(Mon–Sat, 8am–10pm)</span>
+              </li>
+              <li>
+                <strong>Vandrevala Foundation</strong>
+                <a
+                  href="tel:18002662345"
+                  class="helpline-number"
+                  aria-label="Call Vandrevala Foundation at 1860-2662-345"
+                  >1860-2662-345</a
+                >
+                <span class="helpline-hours">(24/7)</span>
+              </li>
+              <li>
+                <strong>NIMHANS</strong>
+                <a
+                  href="tel:08046110007"
+                  class="helpline-number"
+                  aria-label="Call NIMHANS at 080-46110007"
+                  >080-46110007</a
+                >
+              </li>
+              <li>
+                <strong>Snehi</strong>
+                <a
+                  href="tel:04424640050"
+                  class="helpline-number"
+                  aria-label="Call Snehi at 044-24640050"
+                  >044-24640050</a
+                >
+                <span class="helpline-hours">(Mon–Sat, 8am–10pm)</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Toast container -->
+    <div
+      class="toast-container"
+      id="toast-container"
+      aria-live="polite"
+      aria-atomic="true"
+    ></div>
+
+    <!-- ════════════════════════════════════════════════
+       Inline JavaScript — fully modular, security-hardened
+       ════════════════════════════════════════════════ -->
+    <script>
+      /* =============================================
+     SECURITY: Content Security helpers
+     All user-generated content is sanitized before
+     being inserted into the DOM. No innerHTML with
+     raw user data is ever used without escaping.
+     ============================================= */
+
+      "use strict";
+
+      // ── Constants ──────────────────────────────────────────────
+      const API_URL = "https://api.anthropic.com/v1/messages";
+      const API_MODEL = "claude-sonnet-4-6";
+      const MAX_HISTORY_TURNS = 10; // keep last 5 turns (10 messages)
+      const MAX_JOURNAL_CHARS = 2000;
+
+      // ── Shared state ───────────────────────────────────────────
+      const state = Object.seal({
+        apiKey: "",
+        demoMode: true,
+        selectedMood: null,
+        selectedExam: null,
+        chatHistory: [], // [{role, content}]
+        breathActive: false,
+        breathPhaseIdx: 0,
+        breathCount: 0,
+        breathTimer: null,
+      });
+
+      // ── Static data ────────────────────────────────────────────
+      const WEEK_MOOD = [
+        { day: "Mon", height: 45, color: "#AFA9EC", label: "Anxious" },
+        { day: "Tue", height: 35, color: "#F09595", label: "Overwhelmed" },
+        { day: "Wed", height: 60, color: "#5DCAA5", label: "Okay" },
+        { day: "Thu", height: 75, color: "#5DCAA5", label: "Focused" },
+        { day: "Fri", height: 55, color: "#AFA9EC", label: "Anxious" },
+        { day: "Sat", height: 90, color: "#1D9E75", label: "Motivated" },
+        { day: "Sun", height: 20, color: "#F09595", label: "Low" },
+      ];
+
+      const STRESS_TRIGGERS = [
+        {
+          label: "Mock test anxiety",
+          pct: 80,
+          badge: "badge-red",
+          badgeText: "High",
+        },
+        {
+          label: "Revision retention",
+          pct: 55,
+          badge: "badge-amber",
+          badgeText: "Medium",
+        },
+        {
+          label: "Time pressure",
+          pct: 60,
+          badge: "badge-amber",
+          badgeText: "Medium",
+        },
+        {
+          label: "Sleep quality",
+          pct: 28,
+          badge: "badge-green",
+          badgeText: "Low",
+        },
+      ];
+
+      const TRIGGER_FILL_COLORS = {
+        "badge-red": "#E24B4A",
+        "badge-amber": "#EF9F27",
+        "badge-green": "#1D9E75",
+      };
+
+      const THEMES = [
+        {
+          label: "Organic chemistry",
+          cls: "pill-stress",
+          icon: "ti-alert-triangle",
+        },
+        {
+          label: "Mock test scores",
+          cls: "pill-stress",
+          icon: "ti-alert-triangle",
+        },
+        { label: "Revision schedule", cls: "pill-focus", icon: "ti-clock" },
+        { label: "Time management", cls: "pill-focus", icon: "ti-clock" },
+        { label: "Self-doubt", cls: "pill-mood", icon: "ti-heart" },
+        { label: "Parental pressure", cls: "pill-mood", icon: "ti-heart" },
+      ];
+
+      const STREAK_DAYS = [
+        { label: "M", state: "done" },
+        { label: "T", state: "done" },
+        { label: "W", state: "done" },
+        { label: "T", state: "done" },
+        { label: "F", state: "done" },
+        { label: "S", state: "today" },
+        { label: "S", state: "miss" },
+      ];
+
+      const AFFIRMATIONS = [
+        "Every small step in revision counts. You don't need to know everything — you need to know enough, and you're building that every day.",
+        "Feeling anxious before an exam means you care. That caring is the same energy that will carry you through.",
+        "You've solved hard problems before. This one is no different — just new territory.",
+        "Rest is not laziness. Sleep helps your brain consolidate everything you've studied.",
+        "Comparison is the thief of study time. Your pace, your journey.",
+        "One bad mock test doesn't define your ability. It shows you exactly where to focus next.",
+        "The student you are today is smarter than the one who started this journey.",
+        "Stress is just your brain saying 'this matters'. You can work with that energy.",
+        "Progress in small doses still adds up to something remarkable.",
+        "It's okay to not have it all figured out. Keep moving — clarity comes through action.",
+      ];
+
+      const WELLNESS_TASKS = [
+        "5-minute walk before your evening study session",
+        "Drink 2 glasses of water between study blocks",
+        "Do one breathing exercise before sleep",
+        "Write 3 things you studied well today",
+      ];
+
+      const BREATH_PHASES = [
+        {
+          label: "Breathe in",
+          duration: 4,
+          scale: "1.3",
+          bg: "#E1F5EE",
+          border: "#1D9E75",
+          color: "#085041",
+        },
+        {
+          label: "Hold",
+          duration: 7,
+          scale: "1.3",
+          bg: "#EEEDFE",
+          border: "#7F77DD",
+          color: "#3C3489",
+        },
+        {
+          label: "Breathe out",
+          duration: 8,
+          scale: "1",
+          bg: "#E6F1FB",
+          border: "#378ADD",
+          color: "#0C447C",
+        },
+      ];
+      const BREATH_CYCLES = 4;
+
+      const COMPANION_SYSTEM_PROMPT = `You are Calm, a compassionate mental wellness companion designed specifically for Indian students preparing for high-stakes board exams (NEET, JEE, CUET, CAT, GATE, UPSC).
+
+Your core principles:
+- Always acknowledge feelings before offering advice
+- Be warm and real — never falsely cheerful or dismissive
+- Give practical, exam-specific, actionable suggestions
+- Keep responses under 130 words unless the student clearly needs more
+- If a student expresses severe distress, hopelessness, or thoughts of self-harm, gently but clearly encourage them to call iCall (9152987821) or Vandrevala Foundation (1860-2662-345) and do not attempt to handle it alone
+- You remember context from earlier in the conversation — use it naturally
+- End responses with a sense of possibility or a gentle forward-looking note`;
+
+      // ── Security: HTML escape ──────────────────────────────────
+      /**
+       * Escapes a string to prevent XSS when inserting into innerHTML.
+       * All user-generated text must pass through this before DOM insertion.
+       * @param {string} str
+       * @returns {string}
+       */
+      function escHtml(str) {
+        if (typeof str !== "string") return "";
+        return str
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      // ── API key management ─────────────────────────────────────
+      function saveApiKey() {
+        const input = document.getElementById("api-key-field");
+        const key = (input.value || "").trim();
+
+        // Validate with full regex — not just prefix check
+        if (!isValidApiKey(key)) {
+          showToast(
+            "Please enter a valid Anthropic API key (starts with sk-ant- followed by at least 20 characters)",
+          );
+          input.focus();
+          return;
+        }
+
+        state.apiKey = key;
+        state.demoMode = false;
+        input.value = ""; // Clear immediately — do not retain in DOM
+        document.getElementById("api-key-banner").classList.add("hidden");
+        showToast("API key saved — Live Claude is now active ✓");
+      }
+
+      // Allow Enter key in API key field
+      document
+        .getElementById("api-key-field")
+        .addEventListener("keydown", (e) => {
+          if (e.key === "Enter") saveApiKey();
+        });
+
+      // ── Toast notification ─────────────────────────────────────
+      function showToast(msg) {
+        const container = document.getElementById("toast-container");
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        toast.textContent = msg; // textContent — safe
+        container.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+      }
+
+      // ── Tab switching ──────────────────────────────────────────
+      function switchTab(name) {
+        document.querySelectorAll(".tab").forEach((t) => {
+          const active = t.dataset.tab === name;
+          t.classList.toggle("active", active);
+          t.setAttribute("aria-selected", active ? "true" : "false");
+        });
+
+        document.querySelectorAll(".panel").forEach((p) => {
+          const active = p.id === `panel-${name}`;
+          p.classList.toggle("active", active);
+          if (active) {
+            p.setAttribute("tabindex", "-1");
+            // Don't auto-focus panels — let focus follow naturally
+          }
+        });
+      }
+
+      // ── Streak row ─────────────────────────────────────────────
+      function renderStreak() {
+        const row = document.getElementById("streak-row");
+        if (!row) return;
+        row.innerHTML = "";
+
+        STREAK_DAYS.forEach(({ label, state: s }) => {
+          const div = document.createElement("div");
+          div.className = `streak-day streak-${escHtml(s)}`;
+          div.setAttribute("role", "listitem");
+          div.setAttribute("aria-label", _streakAriaLabel(s, label));
+          div.textContent = label; // safe — no HTML
+          row.appendChild(div);
+        });
+      }
+
+      function _streakAriaLabel(s, label) {
+        if (s === "done") return `${label}: checked in`;
+        if (s === "today") return `${label}: today`;
+        return `${label}: missed`;
+      }
+
+      // ── Affirmations ───────────────────────────────────────────
+      let _affirmIdx = 0;
+
+      function renderAffirmation() {
+        const box = document.getElementById("affirmation-box");
+        if (box) box.textContent = `"${AFFIRMATIONS[_affirmIdx]}"`;
+      }
+
+      function nextAffirmation() {
+        _affirmIdx = (_affirmIdx + 1) % AFFIRMATIONS.length;
+        renderAffirmation();
+      }
+
+      // ── Wellness checklist ─────────────────────────────────────
+      function renderWellnessList() {
+        const ul = document.getElementById("wellness-list");
+        if (!ul) return;
+        ul.innerHTML = "";
+
+        WELLNESS_TASKS.forEach((task, i) => {
+          const li = document.createElement("li");
+          const cbId = `wt-${i}`;
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.id = cbId;
+          const lbl = document.createElement("label");
+          lbl.htmlFor = cbId;
+          lbl.textContent = task; // safe
+          li.appendChild(cb);
+          li.appendChild(lbl);
+          ul.appendChild(li);
+        });
+      }
+
+      // ── Journal: mood & exam selection ────────────────────────
+      function selectMood(el) {
+        document.querySelectorAll(".mood-btn").forEach((b) => {
+          b.classList.remove("selected");
+          b.setAttribute("aria-pressed", "false");
+        });
+        el.classList.add("selected");
+        el.setAttribute("aria-pressed", "true");
+        state.selectedMood = el.dataset.mood;
+        _checkAnalyzeReady();
+      }
+
+      function selectExam(el) {
+        document.querySelectorAll(".exam-tag").forEach((t) => {
+          t.classList.remove("selected");
+          t.setAttribute("aria-pressed", "false");
+        });
+        el.classList.add("selected");
+        el.setAttribute("aria-pressed", "true");
+        state.selectedExam = el.textContent.trim();
+      }
+
+      function onJournalInput(el) {
+        const len = el.value.length;
+        const cc = document.getElementById("char-count");
+        if (cc) cc.textContent = `${len} / ${MAX_JOURNAL_CHARS}`;
+        _checkAnalyzeReady();
+        _clearJournalError();
+      }
+
+      function _checkAnalyzeReady() {
+        const text = (
+          document.getElementById("journal-text").value || ""
+        ).trim();
+        const btn = document.getElementById("analyze-btn");
+        const minLength = state.demoMode ? 1 : 10;
+        const ready = state.selectedMood && text.length >= minLength;
+        btn.disabled = !ready;
+        btn.setAttribute("aria-disabled", ready ? "false" : "true");
+      }
+
+      function _showJournalError(msg) {
+        const el = document.getElementById("journal-error");
+        const span = document.getElementById("journal-error-text");
+        if (el && span) {
+          span.textContent = msg;
+          el.classList.remove("hidden");
+        }
+      }
+
+      function _clearJournalError() {
+        const el = document.getElementById("journal-error");
+        if (el) el.classList.add("hidden");
+      }
+
+      // ── Journal: AI analysis ───────────────────────────────────
+      async function analyzeJournal() {
+        const textEl = document.getElementById("journal-text");
+        const text = (textEl.value || "").trim();
+
+        if (!text || !state.selectedMood) return;
+
+        const btn = document.getElementById("analyze-btn");
+        btn.disabled = true;
+        btn.setAttribute("aria-disabled", "true");
+        btn.innerHTML =
+          '<i class="ti ti-loader ti-spin" aria-hidden="true"></i> Analyzing your entry…';
+
+        const exam = state.selectedExam || "board exam";
+        _clearJournalError();
+
+        if (state.demoMode || !state.apiKey) {
+          // --- DEMO MODE / LOCAL SIMULATION ---
+          setTimeout(() => {
+            const reply = _generateSimulatedJournalResponse(
+              state.selectedMood,
+              exam,
+              text,
+            );
+
+            // Share journal context with companion
+            state.chatHistory.push({
+              role: "user",
+              content: `[Journal entry — mood: ${state.selectedMood}, exam: ${exam}] ${text}`,
+            });
+
+            // Update Insights dynamically!
+            _updateInsightsFromJournal(state.selectedMood, exam, text);
+
+            switchTab("companion");
+            injectAIResponse(reply);
+
+            btn.disabled = false;
+            btn.setAttribute("aria-disabled", "false");
+            btn.innerHTML =
+              '<i class="ti ti-sparkles" aria-hidden="true"></i> Analyze &amp; get support';
+            showToast("AI analysis complete (Demo Mode) ✓");
+          }, 1500); // 1.5s simulated network delay
+          return;
+        }
+
+        const prompt = _buildAnalysisPrompt(state.selectedMood, exam, text);
+
+        try {
+          const response = await _callApi({
+            model: API_MODEL,
+            max_tokens: 450,
+            messages: [{ role: "user", content: prompt }],
+          });
+
+          if (!response.ok) {
+            const errData = await response.json().catch(() => ({}));
+            throw new Error(
+              errData.error?.message || `API error ${response.status}`,
+            );
+          }
+
+          const data = await response.json();
+          const reply = _extractTextContent(data) || _fallbackReply();
+
+          // Share journal context with companion
+          state.chatHistory.push({
+            role: "user",
+            content: `[Journal entry — mood: ${state.selectedMood}, exam: ${exam}] ${text}`,
+          });
+
+          // Update Insights dynamically even for live mode!
+          _updateInsightsFromJournal(state.selectedMood, exam, text);
+
+          switchTab("companion");
+          injectAIResponse(reply);
+        } catch (err) {
+          console.error("Journal analysis error:", err);
+          _showJournalError(
+            `Could not reach live AI. Falling back to local support.`,
+          );
+
+          // Fallback directly to simulated response for smoother user experience
+          setTimeout(() => {
+            const reply = _generateSimulatedJournalResponse(
+              state.selectedMood,
+              exam,
+              text,
+            );
+            switchTab("companion");
+            injectAIResponse(reply);
+          }, 1000);
+        } finally {
+          btn.disabled = false;
+          btn.setAttribute("aria-disabled", "false");
+          btn.innerHTML =
+            '<i class="ti ti-sparkles" aria-hidden="true"></i> Analyze &amp; get support';
+        }
+      }
+
+      function _buildAnalysisPrompt(mood, exam, text) {
+        // Input sanitization: strip null bytes and truncate
+        const safeText = text.replace(/\0/g, "").slice(0, MAX_JOURNAL_CHARS);
+        const safeMood = String(mood)
+          .replace(/[^a-z]/gi, "")
+          .slice(0, 30);
+        const safeExam = String(exam)
+          .replace(/[^\w\s]/g, "")
+          .slice(0, 50);
+
+        return `You are Calm, a compassionate mental wellness companion for Indian students preparing for high-stakes exams (NEET, JEE, CUET, CAT, GATE, UPSC).
+
+A student has submitted a journal entry. Please respond with:
+1. Empathetic acknowledgement of their feelings (2-3 sentences — warm, not preachy)
+2. One or two specific stress triggers you noticed in their entry
+3. ONE practical, exam-specific coping strategy they can use today
+4. A short motivational close tailored to their exam (1 sentence)
+
+Rules:
+- Keep total response under 160 words
+- Never be falsely cheerful or dismissive
+- Be grounded, real, and human
+- If you detect serious distress or hopelessness, gently suggest professional help (iCall: 9152987821)
+
+Student's current mood: ${safeMood}
+Exam preparing for: ${safeExam}
+Journal entry:
+"""
+${safeText}
+"""`;
+      }
+
+      function _fallbackReply() {
+        return (
+          "I hear you. The pressure of exam preparation can feel immense, especially when " +
+          "revision isn't sticking the way you hope. That frustration is completely valid — " +
+          "it doesn't mean you're not capable.\n\n" +
+          "Try the Feynman technique: explain the topic out loud as if teaching a friend. " +
+          "It often reveals exactly where the gap is and helps cement the concept.\n\n" +
+          "You're still in this journey, and that matters more than today's setback."
+        );
+      }
+
+      // ── Simulated AI Helpers ─────────────────────────────────────
+      function _generateSimulatedJournalResponse(mood, exam, text) {
+        const lowerText = text.toLowerCase();
+
+        // 1. Warm empathetic acknowledgement
+        let ack = "";
+        if (mood === "overwhelmed") {
+          ack =
+            "I hear you. Preparing for high-stakes exams like " +
+            exam +
+            " can feel incredibly daunting, and it is completely natural to feel overwhelmed. Your mind is carrying a lot of information, and that weight can sometimes feel like too much.";
+        } else if (mood === "anxious") {
+          ack =
+            "It sounds like you're carrying a lot of anxiety right now. Preparing for " +
+            exam +
+            " puts so much pressure on you, and that flutter in your chest is a very human response to caring so deeply about your path.";
+        } else if (mood === "focused") {
+          ack =
+            "That focused momentum is wonderful! You're in a great mental flow for your " +
+            exam +
+            " preparation. Let's make sure we direct that energy in a sustainable way so you feel strong throughout.";
+        } else if (mood === "motivated") {
+          ack =
+            "I love seeing this motivated energy! That inner drive is exactly what carries you through the toughest study blocks of " +
+            exam +
+            ". Let's celebrate this positive momentum.";
+        } else {
+          // 'okay' or default
+          ack =
+            "Thank you for checking in. Having a steady, calm day in your " +
+            exam +
+            " preparation is a quiet victory. It's these consistent, balanced days that build real progress.";
+        }
+
+        if (
+          lowerText.includes("sleep") ||
+          lowerText.includes("tired") ||
+          lowerText.includes("exhausted")
+        ) {
+          ack +=
+            " I can also sense how physically exhausted you are. Please remember that rest isn't a reward for studying — it is a biological requirement for your brain to store what you revised.";
+        }
+
+        // 2. Identify stress triggers
+        let triggers = [];
+        if (
+          lowerText.includes("mock") ||
+          lowerText.includes("test") ||
+          lowerText.includes("score") ||
+          lowerText.includes("marks")
+        ) {
+          triggers.push("mock test score evaluation");
+        }
+        if (
+          lowerText.includes("chemistry") ||
+          lowerText.includes("physics") ||
+          lowerText.includes("math") ||
+          lowerText.includes("biology") ||
+          lowerText.includes("syllabus") ||
+          lowerText.includes("backlog")
+        ) {
+          triggers.push("syllabus retention and subject complexity");
+        }
+        if (
+          lowerText.includes("time") ||
+          lowerText.includes("hours") ||
+          lowerText.includes("schedule") ||
+          lowerText.includes("late")
+        ) {
+          triggers.push("time pressure and daily pacing");
+        }
+        if (
+          lowerText.includes("parent") ||
+          lowerText.includes("family") ||
+          lowerText.includes("expect") ||
+          lowerText.includes("peer")
+        ) {
+          triggers.push("external academic expectations");
+        }
+
+        if (triggers.length === 0) {
+          triggers.push("revision volume anxiety");
+        }
+
+        let triggerStr =
+          "I noticed some stress triggers in your entry around **" +
+          triggers.join(" and ") +
+          "**.";
+
+        // 3. One practical coping strategy tailored to exam
+        let tip = "";
+        if (exam === "JEE") {
+          tip =
+            "Since JEE relies heavily on active problem-solving, try the **'Rule of 5'**: pick exactly 5 high-yield physics or math questions. Set a timer for 30 minutes, close your books, and tackle just those. Focus on your logical approach, not just getting the final digit.";
+        } else if (exam === "NEET") {
+          tip =
+            "For your NEET preparation, where biology active-recall is crucial, try the **Closed-Book Sketch**: shut your textbooks, and on a blank paper, draw a process or list the functions of a tissue from memory. Then use a colored pen to fill in what you forgot.";
+        } else if (exam === "UPSC") {
+          tip =
+            "With the vast UPSC syllabus, try **Syllabus Chunking**: convert your current topic into 3 micro-questions (e.g., 'What are its key history dimensions?'). Answering questions rather than passively reading will boost your retention.";
+        } else if (exam === "CAT") {
+          tip =
+            "For CAT preparation, speed-reading and comprehension are everything. Try **Passage Mapping**: read a tough editorial or paragraph, then write a 1-sentence summary of it in under 10 words. It will train your brain for fast, high-accuracy comprehension.";
+        } else if (exam === "GATE") {
+          tip =
+            "Since GATE evaluates deep conceptual principles, use **Formula Derivation Checks**: rather than memorizing a formulas block, write down the 2 basic physical assumptions behind it. Understanding the core 'why' makes memory effortless.";
+        } else {
+          tip =
+            "Try the **25/5 Pomodoro method**: study with high focus for 25 minutes, then stand up and walk away for 5 minutes. Do a physical check-in like stretching or grabbing water. It resets your cognitive clock and prevents brain fatigue.";
+        }
+
+        // 4. Motivational close tailored to exam
+        let close = "";
+        if (exam === "JEE") {
+          close =
+            "Every equation you analyze today is shaping your analytical power. Keep going!";
+        } else if (exam === "NEET") {
+          close =
+            "Every topic you master is a step closer to wearing that white coat. Trust your efforts.";
+        } else if (exam === "UPSC") {
+          close =
+            "The depth of character you are building through this preparation is what will make you an excellent leader. Stay steady.";
+        } else if (exam === "CAT") {
+          close =
+            "Your analytical instincts are sharpening every single day. Trust your progress!";
+        } else if (exam === "GATE") {
+          close =
+            "You are laying down the foundation of robust engineering expertise. Keep building!";
+        } else {
+          close =
+            "Your steady effort today is a direct investment in your dreams. You are fully capable.";
+        }
+
+        return ack + "\n\n" + triggerStr + "\n\n" + tip + "\n\n" + close;
+      }
+
+      function _generateSimulatedChatResponse(text) {
+        const lowerText = text.toLowerCase();
+        const exam = state.selectedExam || "your exam";
+
+        if (
+          lowerText.includes("hello") ||
+          lowerText.includes("hi") ||
+          lowerText.includes("hey")
+        ) {
+          return "Hi there! I'm Calm. I'm right here with you. How is your study session going today? Tell me what's on your mind or how I can support you.";
+        }
+
+        if (
+          lowerText.includes("scared") ||
+          lowerText.includes("fail") ||
+          lowerText.includes("fear") ||
+          lowerText.includes("worry")
+        ) {
+          return (
+            "It is completely valid to feel scared. The stakes for " +
+            exam +
+            " feel incredibly high, and your mind can wander to worst-case scenarios. But remember: an exam is just an evaluation on a single day, it doesn't define your entire future, your worth, or your intelligence.\n\nTake a slow, deep breath. We can only control the next hour. What is one small, manageable topic you can look at next?"
+          );
+        }
+
+        if (
+          lowerText.includes("tip") ||
+          lowerText.includes("study") ||
+          lowerText.includes("how to") ||
+          lowerText.includes("strategy")
+        ) {
+          return "Here is a quick, high-yield study tip: Try the **Feynman Technique**. Pick a concept you just revised, and explain it out loud as if you are teaching it to a 10-year-old. Wherever you hesitate or need to look at your notes, that's your exact revision gap! It works wonders.";
+        }
+
+        if (
+          lowerText.includes("breath") ||
+          lowerText.includes("breathing") ||
+          lowerText.includes("calm") ||
+          lowerText.includes("anxious")
+        ) {
+          return "Guided breathing is a fantastic way to reset. I highly recommend trying our **4-7-8 Breathing Exercise** in the **Toolkit** tab! It takes just 1 minute and physically lowers your heart rate. Give it a go, and I'll be right here when you return.";
+        }
+
+        if (
+          lowerText.includes("motivation") ||
+          lowerText.includes("motivate") ||
+          lowerText.includes("affirmation") ||
+          lowerText.includes("tired")
+        ) {
+          return "Remember: consistency doesn't mean studying 14 hours every single day without fail. Consistency is sitting down and doing 2 hours even when you feel tired, or choosing to rest today so you can study stronger tomorrow. You have overcome tough subjects before, and you're growing smarter with every hour.";
+        }
+
+        if (
+          lowerText.includes("chemistry") ||
+          lowerText.includes("physics") ||
+          lowerText.includes("math") ||
+          lowerText.includes("biology")
+        ) {
+          return (
+            "A challenging subject can really slow down your momentum. Try breaking it down: focus on mastering just one formula or one chemical mechanism first, rather than the entire chapter. Which specific topic in " +
+            exam +
+            " is giving you the hardest time today?"
+          );
+        }
+
+        // Default open ended empathetic answers
+        const responses = [
+          "I hear you. Preparing for " +
+            exam +
+            " is a marathon, not a sprint. It's completely okay if you're not at 100% today. What's the biggest study block you're facing right now?",
+          "That is a lot to handle. Remember that you are more than your study schedule. Have you taken a break to stretch or drink water in the last couple of hours?",
+          "I appreciate you sharing that with me. It is completely normal to feel this way. Would you like me to share a quick study-break activity, or shall we just chat about it?",
+          "You're working incredibly hard for " +
+            exam +
+            ", even when it feels like progress is slow. Take a gentle breath. You are building resilience every day.",
+        ];
+
+        const randomIdx = Math.floor(Math.random() * responses.length);
+        return responses[randomIdx];
+      }
+
+      function _updateInsightsFromJournal(mood, exam, text) {
+        const lowerText = text.toLowerCase();
+
+        // 1. Dynamic Mood Chart update
+        const heightMap = {
+          motivated: 90,
+          focused: 75,
+          okay: 60,
+          anxious: 45,
+          overwhelmed: 30,
+        };
+        const colorMap = {
+          motivated: "#1D9E75",
+          focused: "#5DCAA5",
+          okay: "#5DCAA5",
+          anxious: "#AFA9EC",
+          overwhelmed: "#F09595",
+        };
+        const labelMap = {
+          motivated: "Motivated",
+          focused: "Focused",
+          okay: "Okay",
+          anxious: "Anxious",
+          overwhelmed: "Overwhelmed",
+        };
+
+        WEEK_MOOD.shift();
+        WEEK_MOOD.push({
+          day: "Today",
+          height: heightMap[mood] || 50,
+          color: colorMap[mood] || "#5DCAA5",
+          label: labelMap[mood] || "Checked In",
+        });
+        _renderMoodChart();
+
+        // 2. Dynamic Stress Triggers update
+        if (
+          lowerText.includes("mock") ||
+          lowerText.includes("test") ||
+          lowerText.includes("score") ||
+          lowerText.includes("mark")
+        ) {
+          const trigger = STRESS_TRIGGERS.find(
+            (t) => t.label === "Mock test anxiety",
+          );
+          if (trigger) {
+            trigger.pct = Math.min(100, trigger.pct + 12);
+            trigger.badgeText =
+              trigger.pct > 75 ? "High" : trigger.pct > 40 ? "Medium" : "Low";
+            trigger.badge =
+              trigger.pct > 75
+                ? "badge-red"
+                : trigger.pct > 40
+                  ? "badge-amber"
+                  : "badge-green";
+          }
+        }
+        if (
+          lowerText.includes("sleep") ||
+          lowerText.includes("tired") ||
+          lowerText.includes("night") ||
+          lowerText.includes("insomnia")
+        ) {
+          const trigger = STRESS_TRIGGERS.find(
+            (t) => t.label === "Sleep quality",
+          );
+          if (trigger) {
+            trigger.pct = Math.min(100, trigger.pct + 25);
+            trigger.badgeText =
+              trigger.pct > 75 ? "High" : trigger.pct > 40 ? "Medium" : "Low";
+            trigger.badge =
+              trigger.pct > 75
+                ? "badge-red"
+                : trigger.pct > 40
+                  ? "badge-amber"
+                  : "badge-green";
+          }
+        }
+        if (
+          lowerText.includes("time") ||
+          lowerText.includes("hours") ||
+          lowerText.includes("schedule") ||
+          lowerText.includes("late") ||
+          lowerText.includes("backlog")
+        ) {
+          const trigger = STRESS_TRIGGERS.find(
+            (t) => t.label === "Time pressure",
+          );
+          if (trigger) {
+            trigger.pct = Math.min(100, trigger.pct + 15);
+            trigger.badgeText =
+              trigger.pct > 75 ? "High" : trigger.pct > 40 ? "Medium" : "Low";
+            trigger.badge =
+              trigger.pct > 75
+                ? "badge-red"
+                : trigger.pct > 40
+                  ? "badge-amber"
+                  : "badge-green";
+          }
+        }
+        _renderStressTriggers();
+
+        // 3. Dynamic Themes update
+        const keywords = [
+          {
+            key: "organic",
+            label: "Organic Chemistry",
+            cls: "pill-stress",
+            icon: "ti-alert-triangle",
+          },
+          {
+            key: "physics",
+            label: "Physics Numericals",
+            cls: "pill-stress",
+            icon: "ti-alert-triangle",
+          },
+          {
+            key: "parent",
+            label: "Family expectations",
+            cls: "pill-mood",
+            icon: "ti-heart",
+          },
+          {
+            key: "backlog",
+            label: "Syllabus Backlog",
+            cls: "pill-focus",
+            icon: "ti-clock",
+          },
+          {
+            key: "revision",
+            label: "Revision scheduling",
+            cls: "pill-focus",
+            icon: "ti-clock",
+          },
+        ];
+        keywords.forEach((kw) => {
+          if (lowerText.includes(kw.key)) {
+            if (
+              !THEMES.some(
+                (t) => t.label.toLowerCase() === kw.label.toLowerCase(),
+              )
+            ) {
+              THEMES.unshift({ label: kw.label, cls: kw.cls, icon: kw.icon });
+              if (THEMES.length > 8) THEMES.pop();
+            }
+          }
+        });
+        _renderThemePills();
+
+        // 4. Dynamic AI Pattern Insight Card rewrite
+        const patternInsightEl = document.getElementById("pattern-insight");
+        if (patternInsightEl) {
+          let insightText = "";
+          const safeMood = escHtml(mood);
+          const safeExam = escHtml(exam);
+          if (mood === "overwhelmed" || mood === "anxious") {
+            insightText = `We noticed you're feeling <strong>${safeMood}</strong> preparing for your <strong>${safeExam}</strong>. Your journal highlights study-retention stress. Try taking a 5-minute breathing exercise in the Toolkit before your next study session. It can help reset your mental clarity.`;
+          } else {
+            insightText = `Fantastic check-in! Maintaining a <strong>${safeMood}</strong> mindset is a strong advantage for your <strong>${safeExam}</strong>. Keep up this momentum, and remember to schedule short walks to sustain your energy levels.`;
+          }
+          patternInsightEl.innerHTML = insightText;
+        }
+      }
+
+      // ── Chat companion ─────────────────────────────────────────
+      async function sendChat() {
+        const input = document.getElementById("chat-input");
+        const sendBtn = document.getElementById("chat-send-btn");
+        const text = (input.value || "").trim();
+        if (!text) return;
+
+        input.value = "";
+        sendBtn.disabled = true;
+        sendBtn.setAttribute("aria-disabled", "true");
+
+        _addUserMessage(text);
+        state.chatHistory.push({ role: "user", content: text });
+        _addLoadingDots();
+
+        if (state.demoMode || !state.apiKey) {
+          // --- DEMO MODE / LOCAL SIMULATION ---
+          setTimeout(
+            () => {
+              _removeLoadingDots();
+              const reply = _generateSimulatedChatResponse(text);
+
+              _addAIMessage(reply);
+              state.chatHistory.push({ role: "assistant", content: reply });
+
+              sendBtn.disabled = false;
+              sendBtn.setAttribute("aria-disabled", "false");
+              document.getElementById("chat-input").focus();
+            },
+            1000 + Math.random() * 800,
+          ); // simulated network latency
+          return;
+        }
+
+        try {
+          // Trim history to prevent context overflow — keep last N turns
+          const messages = state.chatHistory.slice(-MAX_HISTORY_TURNS);
+
+          const response = await _callApi({
+            model: API_MODEL,
+            max_tokens: 400,
+            system: COMPANION_SYSTEM_PROMPT,
+            messages,
+          });
+
+          if (!response.ok) {
+            const errData = await response.json().catch(() => ({}));
+            throw new Error(
+              errData.error?.message || `API error ${response.status}`,
+            );
+          }
+
+          const data = await response.json();
+          _removeLoadingDots();
+
+          const reply =
+            _extractTextContent(data) ||
+            "I'm here with you. Would you like to try a quick breathing exercise together?";
+
+          _addAIMessage(reply);
+          state.chatHistory.push({ role: "assistant", content: reply });
+        } catch (err) {
+          console.error("Chat error:", err);
+          _removeLoadingDots();
+
+          // Fallback directly to simulated response for smoother user experience
+          const reply = _generateSimulatedChatResponse(text);
+          _addAIMessage(reply);
+          state.chatHistory.push({ role: "assistant", content: reply });
+        } finally {
+          sendBtn.disabled = false;
+          sendBtn.setAttribute("aria-disabled", "false");
+          document.getElementById("chat-input").focus();
+        }
+      }
+
+      // Called from journal analysis to inject AI response into chat
+      function injectAIResponse(text) {
+        _addAIMessage(text);
+        state.chatHistory.push({ role: "assistant", content: text });
+      }
+
+      // ── API call helper (centralised, with auth) ───────────────
+      function _callApi(body) {
+        return fetch(API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-api-key": state.apiKey,
+            "anthropic-version": "2023-06-01",
+            "anthropic-dangerous-direct-browser-access": "true",
+          },
+          body: JSON.stringify(body),
+        });
+      }
+
+      function _extractTextContent(data) {
+        if (data && Array.isArray(data.content)) {
+          const block = data.content.find((b) => b.type === "text");
+          return block ? block.text : null;
+        }
+        return null;
+      }
+
+      // ── Chat DOM helpers ───────────────────────────────────────
+      function _addAIMessage(text) {
+        const msgs = document.getElementById("chat-messages");
+        const div = document.createElement("div");
+        div.className = "bubble-row";
+
+        const avatar = document.createElement("div");
+        avatar.className = "ai-avatar";
+        avatar.setAttribute("aria-hidden", "true");
+        avatar.textContent = "C";
+
+        const bubble = document.createElement("div");
+        bubble.className = "ai-bubble";
+        // Safe: escHtml applied, then newlines converted to <br>
+        bubble.innerHTML = escHtml(text).replace(/\n/g, "<br>");
+
+        div.appendChild(avatar);
+        div.appendChild(bubble);
+        msgs.appendChild(div);
+        _scrollToBottom(msgs);
+      }
+
+      function _addUserMessage(text) {
+        const msgs = document.getElementById("chat-messages");
+        const div = document.createElement("div");
+        div.className = "user-row";
+
+        const bubble = document.createElement("div");
+        bubble.className = "user-bubble";
+        bubble.textContent = text; // textContent — no escaping needed
+        div.appendChild(bubble);
+        msgs.appendChild(div);
+        _scrollToBottom(msgs);
+      }
+
+      function _addLoadingDots() {
+        const msgs = document.getElementById("chat-messages");
+        const div = document.createElement("div");
+        div.className = "bubble-row";
+        div.id = "loading-row";
+
+        const avatar = document.createElement("div");
+        avatar.className = "ai-avatar";
+        avatar.setAttribute("aria-hidden", "true");
+        avatar.textContent = "C";
+
+        const bubble = document.createElement("div");
+        bubble.className = "ai-bubble";
+        bubble.innerHTML =
+          '<div class="loading-dots" aria-label="Calm is typing"><span></span><span></span><span></span></div>';
+
+        div.appendChild(avatar);
+        div.appendChild(bubble);
+        msgs.appendChild(div);
+        _scrollToBottom(msgs);
+      }
+
+      function _removeLoadingDots() {
+        const el = document.getElementById("loading-row");
+        if (el) el.remove();
+      }
+
+      function _scrollToBottom(el) {
+        el.scrollTop = el.scrollHeight;
+      }
+
+      // ── Insights rendering ─────────────────────────────────────
+      function renderInsights() {
+        _renderMoodChart();
+        _renderStressTriggers();
+        _renderThemePills();
+      }
+
+      function _renderMoodChart() {
+        const wrap = document.getElementById("mood-chart");
+        const labels = document.getElementById("chart-labels");
+        if (!wrap || !labels) return;
+        wrap.innerHTML = "";
+        labels.innerHTML = "";
+
+        WEEK_MOOD.forEach(({ day, height, color, label }) => {
+          const bar = document.createElement("div");
+          bar.className = "chart-bar";
+          bar.style.height = `${height}%`;
+          bar.style.background = color;
+          bar.setAttribute("role", "img");
+          bar.setAttribute("aria-label", `${day}: ${label} (${height}%)`);
+          bar.setAttribute("data-tooltip", `${day}: ${label}`);
+          bar.title = `${day}: ${label}`;
+          wrap.appendChild(bar);
+
+          const lbl = document.createElement("span");
+          lbl.className = "chart-label";
+          lbl.textContent = day;
+          labels.appendChild(lbl);
+        });
+      }
+
+      function _renderStressTriggers() {
+        const container = document.getElementById("stress-triggers");
+        if (!container) return;
+        container.innerHTML = "";
+
+        STRESS_TRIGGERS.forEach(({ label, pct, badge, badgeText }) => {
+          const fillColor = TRIGGER_FILL_COLORS[badge] || "#1D9E75";
+          const item = document.createElement("div");
+          item.className = "trigger-item";
+
+          const header = document.createElement("div");
+          header.className = "trigger-header";
+
+          const nameEl = document.createElement("span");
+          nameEl.className = "trigger-name";
+          nameEl.textContent = label;
+
+          const badgeEl = document.createElement("span");
+          badgeEl.className = `badge ${badge}`;
+          badgeEl.textContent = badgeText;
+
+          header.appendChild(nameEl);
+          header.appendChild(badgeEl);
+
+          const meter = document.createElement("div");
+          meter.className = "stress-meter";
+          meter.setAttribute("role", "meter");
+          meter.setAttribute("aria-label", `${label} stress level: ${pct}%`);
+          meter.setAttribute("aria-valuenow", String(pct));
+          meter.setAttribute("aria-valuemin", "0");
+          meter.setAttribute("aria-valuemax", "100");
+
+          const fill = document.createElement("div");
+          fill.className = "stress-fill";
+          fill.style.width = `${pct}%`;
+          fill.style.background = fillColor;
+
+          meter.appendChild(fill);
+          item.appendChild(header);
+          item.appendChild(meter);
+          container.appendChild(item);
+        });
+      }
+
+      function _renderThemePills() {
+        const container = document.getElementById("insight-pills");
+        if (!container) return;
+        container.innerHTML = "";
+
+        THEMES.forEach(({ label, cls, icon }) => {
+          const pill = document.createElement("span");
+          pill.className = `insight-pill ${cls}`;
+          // Icon is from trusted constant, label is textContent-safe
+          const iconEl = document.createElement("i");
+          iconEl.className = `ti ${icon}`;
+          iconEl.style.fontSize = "12px";
+          iconEl.setAttribute("aria-hidden", "true");
+          const txt = document.createTextNode(` ${label}`);
+          pill.appendChild(iconEl);
+          pill.appendChild(txt);
+          container.appendChild(pill);
+        });
+      }
+
+      // ── Breathing exercise ─────────────────────────────────────
+      function startBreathing() {
+        const btn = document.getElementById("breath-btn");
+
+        if (state.breathActive) {
+          _stopBreathing();
+          return;
+        }
+
+        state.breathActive = true;
+        state.breathPhaseIdx = 0;
+        state.breathCount = 0;
+        btn.textContent = "Stop";
+        btn.setAttribute("aria-label", "Stop breathing exercise");
+        _renderBreathProgress();
+        _runBreathPhase();
+      }
+
+      function _stopBreathing() {
+        clearTimeout(state.breathTimer);
+        state.breathActive = false;
+
+        const btn = document.getElementById("breath-btn");
+        const circle = document.getElementById("breath-circle");
+        const label = document.getElementById("breath-label");
+
+        btn.textContent = "Start breathing exercise";
+        btn.setAttribute("aria-label", "Start breathing exercise");
+        Object.assign(circle.style, {
+          transform: "",
+          background: "#E1F5EE",
+          borderColor: "#1D9E75",
+          color: "#085041",
+        });
+        circle.textContent = "Start";
+        label.textContent = "Press start to begin guided breathing";
+        _renderBreathProgress(true);
+      }
+
+      function _renderBreathProgress(reset = false) {
+        const container = document.getElementById("breath-progress");
+        if (!container) return;
+        container.innerHTML = "";
+        for (let i = 0; i < BREATH_CYCLES; i++) {
+          const dot = document.createElement("div");
+          dot.className = "breath-dot";
+          if (!reset) {
+            if (i < state.breathCount) dot.classList.add("done");
+            else if (i === state.breathCount) dot.classList.add("active");
+          }
+          container.appendChild(dot);
+        }
+      }
+
+      function _runBreathPhase() {
+        if (!state.breathActive) return;
+
+        const phase = BREATH_PHASES[state.breathPhaseIdx];
+        const circle = document.getElementById("breath-circle");
+        const label = document.getElementById("breath-label");
+
+        if (!circle || !label) {
+          _stopBreathing();
+          return;
+        }
+
+        circle.textContent = phase.label;
+        Object.assign(circle.style, {
+          transform: `scale(${phase.scale})`,
+          background: phase.bg,
+          borderColor: phase.border,
+          color: phase.color,
+        });
+        label.textContent = `${phase.label} — ${phase.duration} seconds`;
+
+        let remaining = phase.duration;
+
+        const tick = () => {
+          remaining--;
+          if (remaining > 0) {
+            state.breathTimer = setTimeout(tick, 1000);
+            return;
+          }
+
+          clearTimeout(state.breathTimer);
+          state.breathPhaseIdx =
+            (state.breathPhaseIdx + 1) % BREATH_PHASES.length;
+
+          if (state.breathPhaseIdx === 0) {
+            state.breathCount++;
+            _renderBreathProgress();
+          }
+
+          if (state.breathCount >= BREATH_CYCLES) {
+            state.breathActive = false;
+            Object.assign(circle.style, {
+              transform: "",
+              background: "#E1F5EE",
+              borderColor: "#1D9E75",
+              color: "#085041",
+            });
+            circle.textContent = "Done! 🌿";
+            label.textContent = `Great work — you completed ${BREATH_CYCLES} breath cycles.`;
+            const btn = document.getElementById("breath-btn");
+            btn.textContent = "Start breathing exercise";
+            btn.setAttribute("aria-label", "Start breathing exercise");
+            _renderBreathProgress(false);
+            showToast("Breathing exercise complete ✓");
+          } else {
+            _runBreathPhase();
+          }
+        };
+
+        state.breathTimer = setTimeout(tick, 1000);
+      }
+
+      // ── Init ───────────────────────────────────────────────────
+      document.addEventListener("DOMContentLoaded", () => {
+        renderStreak();
+        renderInsights();
+        renderWellnessList();
+        renderAffirmation();
+
+        // Animate chart bars in after a short delay for visual polish
+        const bars = document.querySelectorAll(".chart-bar");
+        bars.forEach((bar, i) => {
+          const target = bar.style.height;
+          bar.style.height = "0";
+          setTimeout(
+            () => {
+              bar.style.height = target;
+            },
+            150 + i * 60,
+          );
+        });
+
+        // Animate stress fill bars similarly
+        const fills = document.querySelectorAll(".stress-fill");
+        fills.forEach((fill, i) => {
+          const target = fill.style.width;
+          fill.style.width = "0";
+          setTimeout(
+            () => {
+              fill.style.width = target;
+            },
+            300 + i * 80,
+          );
+        });
+
+        // Initialise breathing progress dots
+        _renderBreathProgress(true);
+      });
+
+      // ── Keyboard navigation: Enter/Space on exam/mood buttons ──
+      document.addEventListener("keydown", (e) => {
+        if (
+          (e.key === "Enter" || e.key === " ") &&
+          e.target.classList.contains("mood-btn")
+        ) {
+          e.preventDefault();
+          selectMood(e.target);
+        }
+        if (
+          (e.key === "Enter" || e.key === " ") &&
+          e.target.classList.contains("exam-tag")
+        ) {
+          e.preventDefault();
+          selectExam(e.target);
+        }
+      });
+    </script>
+  </body>
+</html>

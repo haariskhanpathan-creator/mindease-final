@@ -1,0 +1,28 @@
+{
+  "name": "mindease-optimized",
+  "version": "1.0.0",
+  "description": "A GenAI-powered mental wellness companion for students preparing for\r NEET, JEE, CUET, CAT, GATE, UPSC, and other high-stakes Indian board exams.",
+  "main": "app.js",
+  "scripts": {
+    "test": "jest --env=jsdom"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/haariskhanpathan-creator/mindease-mental-wellness-tracker.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/haariskhanpathan-creator/mindease-mental-wellness-tracker/issues"
+  },
+  "homepage": "https://github.com/haariskhanpathan-creator/mindease-mental-wellness-tracker#readme",
+  "devDependencies": {
+    "jest": "^30.4.2",
+    "jest-environment-jsdom": "^30.4.1",
+    "prettier": "^3.8.4"
+  },
+  "jest": {
+    "testEnvironment": "jsdom"
+  }
+}
